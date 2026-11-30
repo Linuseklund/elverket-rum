@@ -342,6 +342,37 @@
   }
  },
  {
+  "id": "blobtest-113-v02",
+  "name": "Blob – 113 px/m v02",
+  "group": "Tester",
+  "kind": "film",
+  "floorFlip": true,
+  "note": "Ny rendering i 11 rutor · 3× skarpare långväggar än v01",
+  "audio": "filmer/blobtest-113-v02/ljud.m4a",
+  "surfaces": {
+   "LongWallA": {
+    "type": "video",
+    "src": "filmer/blobtest-113-v02/LongWallA.mp4"
+   },
+   "ShortWallD": {
+    "type": "video",
+    "src": "filmer/blobtest-113-v02/ShortWallD.mp4"
+   },
+   "LongWallB": {
+    "type": "video",
+    "src": "filmer/blobtest-113-v02/LongWallB.mp4"
+   },
+   "ShortWallC": {
+    "type": "video",
+    "src": "filmer/blobtest-113-v02/ShortWallC.mp4"
+   },
+   "Floor": {
+    "type": "video",
+    "src": "filmer/blobtest-113-v02/Floor.mp4"
+   }
+  }
+ },
+ {
   "id": "blobtest-v01",
   "name": "Blob-test v01",
   "group": "Tester",
