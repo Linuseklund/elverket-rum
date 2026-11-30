@@ -76,7 +76,7 @@
   "name": "Skånegatan – loop v01",
   "group": "Skånegatan",
   "kind": "film",
-  "note": "20 s sömlös loop med ljud",
+  "note": "20 s sömlös loop med ljud · HD finns (full upplösning)",
   "audio": "filmer/skanegatan-loop-v01/ljud.m4a",
   "surfaces": {
    "LongWallA": {
@@ -100,7 +100,39 @@
     "type": "video"
    }
   },
-  "floorFlip": true
+  "floorFlip": true,
+  "hd": {
+   "LongWallA": {
+    "type": "video",
+    "tiles": [
+     "filmer/skanegatan-loop-v01/hd/LongWallA_1.mp4",
+     "filmer/skanegatan-loop-v01/hd/LongWallA_2.mp4"
+    ]
+   },
+   "LongWallB": {
+    "type": "video",
+    "tiles": [
+     "filmer/skanegatan-loop-v01/hd/LongWallB_1.mp4",
+     "filmer/skanegatan-loop-v01/hd/LongWallB_2.mp4"
+    ]
+   },
+   "ShortWallC": {
+    "type": "video",
+    "src": "filmer/skanegatan-loop-v01/hd/ShortWallC.mp4"
+   },
+   "ShortWallD": {
+    "type": "video",
+    "src": "filmer/skanegatan-loop-v01/hd/ShortWallD.mp4"
+   },
+   "Floor": {
+    "type": "video",
+    "tiles": [
+     "filmer/skanegatan-loop-v01/hd/Floor_1.mp4",
+     "filmer/skanegatan-loop-v01/hd/Floor_2.mp4"
+    ],
+    "floorFlip": false
+   }
+  }
  },
  {
   "id": "skanegatan-still-v01",

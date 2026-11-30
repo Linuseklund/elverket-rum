@@ -318,14 +318,14 @@ async function show(env) {
       }
     } catch (e) { return null; }
     tex.encoding = THREE.sRGBEncoding; tex.anisotropy = aniso; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.generateMipmaps = true;   // mipmaps även för film: skarpt nära, lugnt (inget flimmer) på avstånd
-    if (n === 'Floor' && env.floorFlip) tex.flipY = false;
+    if (n === 'Floor' && ('floorFlip' in s ? s.floorFlip : env.floorFlip)) tex.flipY = false;
     tex.needsUpdate = true;
     return new THREE.MeshBasicMaterial({map: tex, side: st.over ? THREE.FrontSide : THREE.DoubleSide});
   };
   const mats = await Promise.all(SURF.map(async n => {
     const s = surfs[n];
     let r = null;
-    if (s && s.tiles) { const ms = await Promise.all(s.tiles.map(src => loadTex(n, {type: s.type, src}))); r = ms.every(Boolean) ? ms : null; }
+    if (s && s.tiles) { const ms = await Promise.all(s.tiles.map(src => loadTex(n, Object.assign({}, s, {src})))); r = ms.every(Boolean) ? ms : null; }
     else if (s && s.src) r = await loadTex(n, s);
     done++; if (tok === loadToken) $('#loadBar').style.width = (done / 5 * 100) + '%';
     return r;
