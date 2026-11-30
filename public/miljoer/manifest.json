@@ -5,7 +5,7 @@
   "group": "Elverket",
   "kind": "live",
   "note": "Ritas live i full upplösning · pulserar till musiken",
-  "audio": "filmer/blobtest-v01/ljud.m4a",
+  "audio": "live/blob-ljud.m4a",
   "live": {
    "kind": "logos",
    "logo": "live/elverket-logo.svg",
@@ -192,93 +192,96 @@
  },
  {
   "id": "elis-at-les-v01",
-  "name": "ELIS – At Les v01",
+  "name": "ELIS – At Les v02",
   "group": "ELIS",
   "kind": "film",
-  "note": "3 min med ljud · låg upplösning (förhandsvisning)",
-  "audio": "filmer/elis-at-les-v01/ljud.m4a",
+  "note": "Omrenderad i 113 px/m (11 rutor) · 3 min med ljud",
+  "audio": "filmer/elis-at-les-113-v02/ljud.m4a",
   "surfaces": {
    "LongWallA": {
-    "src": "filmer/elis-at-les-v01/LongWallA.mp4",
-    "type": "video"
+    "type": "video",
+    "src": "filmer/elis-at-les-113-v02/LongWallA.mp4"
    },
    "ShortWallD": {
-    "src": "filmer/elis-at-les-v01/ShortWallD.mp4",
-    "type": "video"
+    "type": "video",
+    "src": "filmer/elis-at-les-113-v02/ShortWallD.mp4"
    },
    "LongWallB": {
-    "src": "filmer/elis-at-les-v01/LongWallB.mp4",
-    "type": "video"
+    "type": "video",
+    "src": "filmer/elis-at-les-113-v02/LongWallB.mp4"
    },
    "ShortWallC": {
-    "src": "filmer/elis-at-les-v01/ShortWallC.mp4",
-    "type": "video"
+    "type": "video",
+    "src": "filmer/elis-at-les-113-v02/ShortWallC.mp4"
    },
    "Floor": {
-    "src": "filmer/elis-at-les-v01/Floor.mp4",
-    "type": "video"
+    "type": "video",
+    "src": "filmer/elis-at-les-113-v02/Floor.mp4"
    }
-  }
+  },
+  "floorFlip": true
  },
  {
   "id": "elis-h-studio-v01",
-  "name": "ELIS – H Studio v01",
+  "name": "ELIS – H Studio v02",
   "group": "ELIS",
   "kind": "film",
-  "note": "3 min med ljud · låg upplösning (förhandsvisning)",
-  "audio": "filmer/elis-h-studio-v01/ljud.m4a",
+  "note": "Omrenderad i 113 px/m (11 rutor) · 3 min med ljud",
+  "audio": "filmer/elis-h-studio-113-v02/ljud.m4a",
   "surfaces": {
    "LongWallA": {
-    "src": "filmer/elis-h-studio-v01/LongWallA.mp4",
-    "type": "video"
+    "type": "video",
+    "src": "filmer/elis-h-studio-113-v02/LongWallA.mp4"
    },
    "ShortWallD": {
-    "src": "filmer/elis-h-studio-v01/ShortWallD.mp4",
-    "type": "video"
+    "type": "video",
+    "src": "filmer/elis-h-studio-113-v02/ShortWallD.mp4"
    },
    "LongWallB": {
-    "src": "filmer/elis-h-studio-v01/LongWallB.mp4",
-    "type": "video"
+    "type": "video",
+    "src": "filmer/elis-h-studio-113-v02/LongWallB.mp4"
    },
    "ShortWallC": {
-    "src": "filmer/elis-h-studio-v01/ShortWallC.mp4",
-    "type": "video"
+    "type": "video",
+    "src": "filmer/elis-h-studio-113-v02/ShortWallC.mp4"
    },
    "Floor": {
-    "src": "filmer/elis-h-studio-v01/Floor.mp4",
-    "type": "video"
+    "type": "video",
+    "src": "filmer/elis-h-studio-113-v02/Floor.mp4"
    }
-  }
+  },
+  "floorFlip": true
  },
  {
   "id": "elis-junior-b-v01",
-  "name": "ELIS – Junior B v01",
+  "name": "ELIS – Junior B v02",
   "group": "ELIS",
   "kind": "film",
-  "note": "3 min med ljud · låg upplösning (förhandsvisning)",
-  "audio": "filmer/elis-junior-b-v01/ljud.m4a",
+  "note": "Omrenderad i 113 px/m (11 rutor) · 3 min med ljud",
+  "audio": "filmer/elis-junior-b-113-v02/ljud.m4a",
   "surfaces": {
    "LongWallA": {
-    "src": "filmer/elis-junior-b-v01/LongWallA.mp4",
-    "type": "video"
+    "type": "video",
+    "src": "filmer/elis-junior-b-113-v02/LongWallA.mp4"
    },
    "ShortWallD": {
-    "src": "filmer/elis-junior-b-v01/ShortWallD.mp4",
-    "type": "video"
+    "type": "video",
+    "src": "filmer/elis-junior-b-113-v02/ShortWallD.mp4"
    },
    "LongWallB": {
-    "src": "filmer/elis-junior-b-v01/LongWallB.mp4",
-    "type": "video"
+    "type": "video",
+    "src": "filmer/elis-junior-b-113-v02/LongWallB.mp4"
    },
    "ShortWallC": {
-    "src": "filmer/elis-junior-b-v01/ShortWallC.mp4",
-    "type": "video"
+    "type": "video",
+    "src": "filmer/elis-junior-b-113-v02/ShortWallC.mp4"
    },
    "Floor": {
-    "src": "filmer/elis-junior-b-v01/Floor.mp4",
-    "type": "video"
+    "type": "video",
+    "src": "filmer/elis-junior-b-113-v02/Floor.mp4"
    }
-  }
+  },
+  "floorFlip": true
  },
  {
   "id": "sunsettest-v02",
@@ -343,11 +346,11 @@
  },
  {
   "id": "blobtest-113-v02",
-  "name": "Blob – 113 px/m v02",
+  "name": "Blob – test v02",
   "group": "Tester",
   "kind": "film",
   "floorFlip": true,
-  "note": "Ny rendering i 11 rutor · 3× skarpare långväggar än v01",
+  "note": "Omrenderad i 113 px/m (11 rutor) · 3 min med ljud",
   "audio": "filmer/blobtest-113-v02/ljud.m4a",
   "surfaces": {
    "LongWallA": {
@@ -371,36 +374,5 @@
     "src": "filmer/blobtest-113-v02/Floor.mp4"
    }
   }
- },
- {
-  "id": "blobtest-v01",
-  "name": "Blob-test v01",
-  "group": "Tester",
-  "kind": "film",
-  "note": "3 min med ljud",
-  "audio": "filmer/blobtest-v01/ljud.m4a",
-  "surfaces": {
-   "LongWallA": {
-    "src": "filmer/blobtest-v01/LongWallA.mp4",
-    "type": "video"
-   },
-   "ShortWallD": {
-    "src": "filmer/blobtest-v01/ShortWallD.mp4",
-    "type": "video"
-   },
-   "LongWallB": {
-    "src": "filmer/blobtest-v01/LongWallB.mp4",
-    "type": "video"
-   },
-   "ShortWallC": {
-    "src": "filmer/blobtest-v01/ShortWallC.mp4",
-    "type": "video"
-   },
-   "Floor": {
-    "src": "filmer/blobtest-v01/Floor.mp4",
-    "type": "video"
-   }
-  },
-  "floorFlip": true
  }
 ]
