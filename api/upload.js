@@ -9,7 +9,7 @@ export async function POST(request) {
       body, request,
       onBeforeGenerateToken: async () => {
         if (role !== 'admin') throw new Error('kräver adminlösenord');
-        return { allowedContentTypes: ['image/jpeg', 'image/png', 'image/webp', 'video/mp4', 'video/quicktime', 'video/webm'], addRandomSuffix: true, maximumSizeInBytes: 2 * 1024 ** 3 };
+        return { allowedContentTypes: ['image/jpeg', 'image/png', 'image/webp', 'video/mp4', 'video/quicktime', 'video/webm', 'audio/mp4', 'audio/x-m4a', 'audio/aac', 'audio/mpeg', 'audio/wav', 'audio/x-wav'], addRandomSuffix: true, maximumSizeInBytes: 2 * 1024 ** 3 };
       },
       onUploadCompleted: async () => {},
     });

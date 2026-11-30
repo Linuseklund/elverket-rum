@@ -39,6 +39,8 @@ h1{margin:0;font-size:22px;line-height:1.1;font-weight:700;letter-spacing:-.01em
 #list li.on button.pick::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:2px}
 .del{background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;font:inherit;font-size:12px;padding:6px 9px;cursor:pointer}
 .del.sure{border-color:#ff8a7a;color:#ff8a7a}
+#list li.item.gone .pick{opacity:.4}
+.del.back{border-color:rgba(255,199,122,.5);color:var(--acc)}
 
 .btn{background:var(--acc);color:#1a1206;border:0;border-radius:10px;font:600 14px Archivo,sans-serif;padding:11px 14px;min-height:44px;cursor:pointer}
 .btn.ghost{background:none;color:var(--ink);border:1px solid var(--line)}
@@ -102,12 +104,17 @@ body.idle{cursor:none}
 
 <aside id="panel" class="glass" hidden>
   <h2>Lägg upp miljö</h2>
-  <p>Släpp fem filer på en gång. Namnen avgör ytan: LongWallA, ShortWallD, LongWallB, ShortWallC och Floor (som i Elverket Rum). Bilder (PNG/JPG) eller MP4-filmer. Stora PNG-masters komprimeras till JPEG innan uppladdning.</p>
+  <p>Släpp alla filer på en gång. Namnen avgör ytan: LongWallA, ShortWallD, LongWallB, ShortWallC och Floor (som i Elverket Rum). Bilder (PNG/JPG) eller MP4-filmer, och gärna en ljudfil (m4a, mp3 eller wav). Stora PNG-masters komprimeras till JPEG innan uppladdning.</p>
   <label class="f" for="nm">Namn</label>
   <input id="nm" type="text" maxlength="80" placeholder="t.ex. Gata 3D v03">
+  <label class="f" for="grp">Mapp</label>
+  <input id="grp" type="text" maxlength="40" list="grpList" placeholder="Uppladdade">
+  <datalist id="grpList"></datalist>
+  <label class="f" for="note">Beskrivning (valfri)</label>
+  <input id="note" type="text" maxlength="120" placeholder="t.ex. 3 min med ljud">
   <label class="f">Filer</label>
   <div id="drop" class="drop" tabindex="0">Släpp filerna här eller klicka för att välja</div>
-  <input id="files" type="file" multiple accept="image/*,video/mp4,video/quicktime" hidden>
+  <input id="files" type="file" multiple accept="image/*,video/mp4,video/quicktime,audio/*,.m4a,.mp3,.wav" hidden>
   <ul class="slots" id="slots"></ul>
   <label class="chk"><input type="checkbox" id="flip"> Golvfilen är vänd (vflip, som filmerna för Elverket Rum-appen)</label>
   <div id="msg"></div>
@@ -489,13 +496,16 @@ $('#sndBtn').addEventListener('click', () => {
 stage.addEventListener('click', () => videos.forEach(v => v.paused && v.play().catch(() => {})));
 
 // ---------- listan ----------
-let builtIn = [], uploaded = [], canEdit = false, pendingDel = null;
-function all() { return [...uploaded, ...builtIn]; }
+let builtIn = [], uploaded = [], canEdit = false, pendingDel = null, hidden = new Set();
+const visible = e => !hidden.has(e.id);
+function all() { return [...uploaded, ...builtIn.filter(visible)]; }
 const shut = new Set();
 function groupsOf() {
   const g = new Map();
-  if (uploaded.length) g.set('Uppladdade', uploaded);
-  for (const e of builtIn) { const k = e.group || 'Övrigt'; if (!g.has(k)) g.set(k, []); g.get(k).push(e); }
+  for (const e of [...uploaded, ...builtIn]) {
+    if (!visible(e) && !canEdit) continue;               // borttagna syns bara för admin (gråa, med "Visa igen")
+    const k = e.group || (e.uploaded ? 'Uppladdade' : 'Övrigt'); if (!g.has(k)) g.set(k, []); g.get(k).push(e);
+  }
   return g;
 }
 function renderList() {
@@ -508,16 +518,20 @@ function renderList() {
     gl.append(gb); ul.append(gl);
     if (shut.has(name)) continue;
     for (const e of items) {
-      const li = document.createElement('li'); li.className = 'item' + (e.id === current ? ' on' : '');
+      const li = document.createElement('li'); li.className = 'item' + (e.id === current ? ' on' : '') + (visible(e) ? '' : ' gone');
       const b = document.createElement('button'); b.className = 'pick';
       b.append(document.createTextNode(e.name));
       if (e.kind === 'film' || e.kind === 'live') { const t = document.createElement('span'); t.className = 'tag'; t.textContent = e.kind; b.append(t); }
       const sm = document.createElement('small');
-      sm.textContent = e.uploaded ? 'Uppladdad' + (e.created ? ' ' + new Date(e.created).toLocaleDateString('sv-SE') : '') : (e.note || '');
+      sm.textContent = !visible(e) ? 'Borttagen – syns inte för andra' : e.uploaded ? (e.note ? e.note + ' · ' : '') + 'Uppladdad' + (e.created ? ' ' + new Date(e.created).toLocaleDateString('sv-SE') : '') : (e.note || '');
       b.append(sm); b.addEventListener('click', () => show(e)); li.append(b);
-      if (e.uploaded && canEdit) {
+      if (canEdit && !visible(e)) {
+        const d = document.createElement('button'); d.className = 'del back'; d.textContent = 'Visa igen';
+        d.addEventListener('click', () => setHidden(e, false)); li.append(d);
+      } else if (canEdit) {
         const d = document.createElement('button'); d.className = 'del' + (pendingDel === e.id ? ' sure' : '');
         d.textContent = pendingDel === e.id ? 'Bekräfta' : 'Ta bort';
+        d.title = e.uploaded ? 'Tar bort miljön och dess filer' : 'Döljer miljön för alla (kan visas igen)';
         d.addEventListener('click', () => removeEnv(e)); li.append(d);
       }
       ul.append(li);
@@ -527,17 +541,27 @@ function renderList() {
 async function removeEnv(e) {
   if (pendingDel !== e.id) { pendingDel = e.id; renderList(); setTimeout(() => { if (pendingDel === e.id) { pendingDel = null; renderList(); } }, 4000); return; }
   pendingDel = null;
+  if (!e.uploaded) return setHidden(e, true);
   try {
     const r = await fetch('/api/environments?id=' + encodeURIComponent(e.id), {method: 'DELETE'});
     if (!r.ok) throw new Error((await r.json()).error || r.status);
-    if (current === e.id) show(builtIn[0]);
+    if (current === e.id) show(all()[0]);
     refresh();
   } catch (x) { flash('Kunde inte ta bort: ' + (x && x.message || x)); }
 }
+async function setHidden(e, hide) {
+  try {
+    const r = await fetch('/api/hidden', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({id: e.id, hidden: hide})});
+    const d = await r.json(); if (!r.ok) throw new Error(d.error || r.status);
+    hidden = new Set(d.hidden); renderList();
+    if (hide && current === e.id && all()[0]) show(all()[0]);
+  } catch (x) { flash('Kunde inte ändra: ' + (x && x.message || x)); }
+}
 function flash(t) { $('#load').hidden = false; $('#loadTxt').textContent = t; $('#loadBar').style.width = '100%'; setTimeout(() => $('#load').hidden = true, 4000); }
 
-fetch('miljoer/manifest.json', {cache: 'no-cache'}).then(r => r.json()).then(m => {
-  builtIn = m; renderList();
+Promise.all([fetch('miljoer/manifest.json', {cache: 'no-cache'}).then(r => r.json()),
+  fetch('/api/hidden', {cache: 'no-store'}).then(r => r.ok ? r.json() : {hidden: []}).catch(() => ({hidden: []}))]).then(([m, hd]) => {
+  builtIn = m; hidden = new Set(hd.hidden || []); renderList();
   const want = location.hash.slice(1);
   if (!current) show(all().find(e => e.id === want) || builtIn[0]);
 }).catch(() => flash('Kunde inte läsa miljölistan'));
@@ -549,7 +573,11 @@ async function refresh() {
     const r = await fetch('/api/environments', {cache: 'no-store'});
     if (r.status === 401) { location.href = '/login.html'; return; }
     const d = await r.json();
-    uploaded = (d.environments || []).map(v => ({id: String(v.id), name: String(v.name || 'Namnlös miljö'), created: Number(v.created) || 0, floorFlip: !!v.floorFlip, surfaces: v.surfaces || {}, uploaded: true}));
+    uploaded = (d.environments || []).map(v => {
+      const s = v.surfaces || {}, film = Object.values(s).some(x => x && x.type === 'video');
+      return {id: String(v.id), name: String(v.name || 'Namnlös miljö'), created: Number(v.created) || 0, floorFlip: !!v.floorFlip, surfaces: s, uploaded: true,
+        group: String(v.group || 'Uppladdade'), note: String(v.note || ''), audio: v.audio || null, kind: film ? 'film' : undefined};
+    });
     renderList();
     const want = location.hash.slice(1), e = uploaded.find(x => x.id === want);
     if (e && current !== e.id) show(e);
@@ -563,7 +591,8 @@ $('#outBtn').addEventListener('click', async () => { try { await fetch('/api/log
 
 // ---------- uppladdning ----------
 let picked = {};
-function slotFor(name) { const l = name.toLowerCase(); return SURF.find(n => l.includes(n.toLowerCase())) || null; }
+const isAudio = f => (f.type || '').startsWith('audio/') || /\.(m4a|mp3|wav|aac)$/i.test(f.name);
+function slotFor(f) { if (isAudio(f)) return 'audio'; const l = f.name.toLowerCase(); return SURF.find(n => l.includes(n.toLowerCase())) || null; }
 function renderSlots() {
   const ul = $('#slots'); ul.textContent = '';
   for (const n of SURF) {
@@ -572,16 +601,22 @@ function renderSlots() {
     const b = document.createElement('span'); b.textContent = f ? f.name + ' · ' + (f.size / 1048576).toFixed(1) + ' MB' : 'saknas';
     li.append(a, b); ul.append(li);
   }
+  const la = document.createElement('li'); if (picked.audio) la.className = 'ok';
+  la.append(Object.assign(document.createElement('span'), {textContent: 'Ljud (valfritt)'}),
+            Object.assign(document.createElement('span'), {textContent: picked.audio ? picked.audio.name + ' · ' + (picked.audio.size / 1048576).toFixed(1) + ' MB' : '–'}));
+  ul.append(la);
   $('#save').disabled = !SURF.every(n => picked[n]) || !$('#nm').value.trim();
 }
 function takeFiles(list) {
   const odd = [];
-  for (const f of list) { const s = slotFor(f.name); if (s) picked[s] = f; else odd.push(f.name); }
+  for (const f of list) { const s = slotFor(f); if (s) picked[s] = f; else odd.push(f.name); }
   if (/vflip/i.test((picked.Floor || {}).name || '')) $('#flip').checked = true;
   $('#msg').textContent = odd.length ? 'Okänd yta för: ' + odd.join(', ') : '';
   renderSlots();
 }
-$('#addBtn').addEventListener('click', () => { picked = {}; $('#nm').value = ''; $('#flip').checked = false; $('#msg').textContent = ''; renderSlots(); $('#panel').hidden = false; $('#nm').focus(); });
+$('#addBtn').addEventListener('click', () => { picked = {}; $('#nm').value = ''; $('#note').value = ''; $('#grp').value = '';
+  $('#grpList').replaceChildren(...[...new Set([...builtIn, ...uploaded].map(e => e.group).filter(Boolean))].map(g => Object.assign(document.createElement('option'), {value: g})));
+  $('#flip').checked = false; $('#msg').textContent = ''; renderSlots(); $('#panel').hidden = false; $('#nm').focus(); });
 $('#cancel').addEventListener('click', () => $('#panel').hidden = true);
 $('#nm').addEventListener('input', renderSlots);
 const drop = $('#drop');
@@ -618,7 +653,15 @@ $('#save').addEventListener('click', async () => {
         onUploadProgress: ev => { $('#msg').textContent = `Laddar upp ${LABEL[n]} (${i}/5) ${Math.round(ev.percentage)} %`; }});
       surfaces[n] = {url: r.url, type: p.type};
     }
-    const res = await fetch('/api/environments', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({name, floorFlip: $('#flip').checked, surfaces})});
+    let audioUrl = null;
+    if (picked.audio) {
+      const a = picked.audio, ext = (a.name.match(/\.\w+$/) || ['.m4a'])[0];
+      const r = await blobUpload(folder + 'ljud' + ext, a, {access: 'public', handleUploadUrl: '/api/upload', multipart: a.size > 8 * 1048576,
+        onUploadProgress: ev => { $('#msg').textContent = `Laddar upp ljud ${Math.round(ev.percentage)} %`; }});
+      audioUrl = r.url;
+    }
+    const res = await fetch('/api/environments', {method: 'POST', headers: {'content-type': 'application/json'}, body: JSON.stringify({name, floorFlip: $('#flip').checked, surfaces,
+      group: $('#grp').value.trim(), note: $('#note').value.trim(), audio: audioUrl})});
     const d = await res.json(); if (!res.ok) throw new Error(d.error || res.status);
     $('#msg').textContent = 'Klart.'; $('#panel').hidden = true;
     try { history.replaceState(null, '', '#' + d.environment.id); } catch (e) {}

@@ -29,8 +29,11 @@ export async function POST(request) {
     if (!s || typeof s.url !== 'string' || !/^https:\/\/[^/]+\.blob\.vercel-storage\.com\//.test(s.url)) return json({ error: 'yta saknas: ' + n }, 400);
     surfaces[n] = { src: s.url, type: s.type === 'video' ? 'video' : 'image' };
   }
+  const okUrl = u => typeof u === 'string' && /^https:\/\/[^/]+\.blob\.vercel-storage\.com\//.test(u);
   const id = 'm-' + Date.now().toString(36) + Math.random().toString(36).slice(2, 6);
-  const env = { id, name, created: Date.now(), floorFlip: !!b.floorFlip, surfaces, uploaded: true };
+  const env = { id, name, created: Date.now(), floorFlip: !!b.floorFlip, surfaces, uploaded: true,
+    group: String(b.group || '').trim().slice(0, 40) || 'Uppladdade', note: String(b.note || '').trim().slice(0, 120),
+    audio: okUrl(b.audio) ? b.audio : null };
   await put(`env/${id}.json`, JSON.stringify(env), { access: 'public', contentType: 'application/json', addRandomSuffix: false, allowOverwrite: true, cacheControlMaxAge: 60 });
   return json({ environment: env });
 }
@@ -39,7 +42,7 @@ export async function DELETE(request) {
   const id = new URL(request.url).searchParams.get('id') || '';
   if (!/^m-[a-z0-9]+$/.test(id)) return json({ error: 'fel id' }, 400);
   const env = (await readAll()).find(e => e.id === id);
-  if (env) { const urls = SURF.map(n => env.surfaces[n] && env.surfaces[n].src).filter(Boolean); if (urls.length) await del(urls).catch(() => {}); }
+  if (env) { const urls = SURF.map(n => env.surfaces[n] && env.surfaces[n].src).concat(env.audio ? [env.audio] : []).filter(Boolean); if (urls.length) await del(urls).catch(() => {}); }
   const r = await list({ prefix: `env/${id}.json` });
   if (r.blobs.length) await del(r.blobs.map(x => x.url));
   return json({ ok: true });
