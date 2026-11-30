@@ -43,6 +43,37 @@
   "surfaces": {}
  },
  {
+  "id": "studsbollar-animism-v01",
+  "name": "Studsbollar – Animism",
+  "group": "Elverket",
+  "kind": "film",
+  "floorFlip": true,
+  "note": "1000 bollar · Guido Schneider – Animism (3 min) · 113 px/m",
+  "audio": "filmer/studsbollar-animism-113-v01/ljud.m4a",
+  "surfaces": {
+   "LongWallA": {
+    "type": "video",
+    "src": "filmer/studsbollar-animism-113-v01/LongWallA.mp4"
+   },
+   "ShortWallD": {
+    "type": "video",
+    "src": "filmer/studsbollar-animism-113-v01/ShortWallD.mp4"
+   },
+   "LongWallB": {
+    "type": "video",
+    "src": "filmer/studsbollar-animism-113-v01/LongWallB.mp4"
+   },
+   "ShortWallC": {
+    "type": "video",
+    "src": "filmer/studsbollar-animism-113-v01/ShortWallC.mp4"
+   },
+   "Floor": {
+    "type": "image",
+    "src": "filmer/studsbollar-animism-113-v01/Floor.jpg"
+   }
+  }
+ },
+ {
   "id": "gata3d-byggrasa-v02",
   "name": "Gata 3D – uppbyggnad & kollaps v02",
   "group": "Gata 3D",
