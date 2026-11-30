@@ -34,7 +34,9 @@ h1{margin:0;font-size:22px;line-height:1.1;font-weight:700;letter-spacing:-.01em
 #list li.grp.shut button::after{transform:rotate(-90deg)}
 #list li.item{padding-left:10px}
 .tag{font-size:11px;color:var(--acc);border:1px solid rgba(255,199,122,.4);border-radius:6px;padding:1px 6px;margin-left:6px;vertical-align:1px}
-#snd{position:fixed;right:16px;top:16px;padding:0;overflow:hidden}
+#snd{position:fixed;right:16px;top:16px;padding:0;overflow:hidden;display:flex;align-items:center}
+#snd select{background:none;border:0;border-right:1px solid var(--line);color:var(--ink);font:500 13px Archivo,sans-serif;padding:10px 8px 10px 12px;min-height:42px;max-width:190px;cursor:pointer}
+#snd select option{color:#111}
 #snd button{background:none;border:0;color:var(--ink);font:500 13px Archivo,sans-serif;padding:10px 14px;min-height:42px;cursor:pointer}
 #list li.on button.pick::before{content:"";display:inline-block;width:7px;height:7px;border-radius:50%;background:var(--acc);margin-right:8px;vertical-align:2px}
 .del{background:none;border:1px solid var(--line);color:var(--mute);border-radius:8px;font:inherit;font-size:12px;padding:6px 9px;cursor:pointer}
@@ -98,7 +100,7 @@ body.idle{cursor:none}
   <button id="hdBtn" hidden title="Ladda filmen i full upplösning (tyngre)">HD</button>
 </nav>
 
-<div id="snd" class="glass" hidden><button id="sndBtn">♪ Slå på ljud</button></div>
+<div id="snd" class="glass" hidden><select id="trk" hidden aria-label="Välj musik"></select><button id="sndBtn">♪ Slå på ljud</button><input id="trkFile" type="file" accept="audio/*,.m4a,.mp3,.wav" hidden></div>
 <div id="hint" class="glass">Dra för att titta · W A S D för att gå · Q/E vrid · scroll, + / − eller nyp = zooma · 0 = normal</div>
 <div id="load" class="glass" hidden><div id="loadTxt">Laddar miljö…</div><div class="bar"><i id="loadBar"></i></div></div>
 
@@ -271,7 +273,7 @@ function tick(t) {
     st.pos.x = Math.max(-W + .3, Math.min(W - .3, st.pos.x)); st.pos.z = Math.max(-L + .3, Math.min(L - .3, st.pos.z));
     applyCam();
   }
-  if (live.group) updateLive(dt);
+  if (live.group) (live.kind === 'balls' ? updateBalls : updateLive)(dt);
   renderer.render(scene, cam); requestAnimationFrame(tick);
 }
 function resize() { renderer.setSize(innerWidth, innerHeight); cam.aspect = innerWidth / innerHeight; applyCam(); }
@@ -298,12 +300,13 @@ async function show(env) {
   $('#load').hidden = false; $('#loadTxt').textContent = 'Laddar ' + env.name + '…'; $('#loadBar').style.width = '0';
   videos.forEach(v => { v.pause(); v.removeAttribute('src'); v.load(); }); videos = [];
   if (audio) { audio.pause(); audio = null; }
-  $('#snd').hidden = true;
+  $('#snd').hidden = true; $('#trk').hidden = true;
   clearLive();
   if (env.live) {
     try { await setupLive(env, tok); } catch (err) { console.error(err); }
     if (tok !== loadToken) return;
-    if (env.audio) { audio = new Audio(env.audio); audio.loop = true; audio.preload = 'auto'; $('#snd').hidden = false; $('#sndBtn').textContent = '♪ Slå på ljud'; }
+    if (env.live.tracks) setupPicker(env.live.tracks);
+    else if (env.audio) { audio = new Audio(env.audio); audio.loop = true; audio.preload = 'auto'; $('#snd').hidden = false; $('#sndBtn').textContent = '♪ Slå på ljud'; }
     $('#hdBtn').hidden = true; $('#load').hidden = true; return;
   }
   let done = 0;
@@ -371,7 +374,7 @@ function clearLive() {
   scene.remove(live.group);
   live.group.traverse(o => o.geometry && o.geometry.dispose());
   live.mats.forEach(m => m.dispose()); live.tex.forEach(t => t.dispose());
-  Object.assign(live, {group: null, logos: [], mats: [], tex: [], bands: null});
+  Object.assign(live, {group: null, logos: [], mats: [], tex: [], bands: null, kind: null, balls: null});
 }
 function rng(seed) { return () => { seed |= 0; seed = seed + 0x6D2B79F5 | 0; let t = Math.imul(seed ^ seed >>> 15, 1 | seed); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
 async function svgCanvas(url, w, pad, blur) {
@@ -388,6 +391,8 @@ async function svgCanvas(url, w, pad, blur) {
 }
 async function setupLive(env, tok) {
   const L = env.live;
+  live.kind = L.kind;
+  if (L.kind === 'balls') return setupBalls(env, tok);
   SURF.forEach(n => { const old = meshes[n].material; if (old !== blank && old.map) { old.map.dispose(); old.dispose(); } setTiles(n, null); meshes[n].material = n === 'Floor' ? darkFloor : darkWall; });
   const [sharp, glow, bands] = await Promise.all([
     svgCanvas(L.logo, Math.min(maxTex, 4096), 0, 0), svgCanvas(L.logo, 1024, .35, 22), fetch(L.bands).then(r => r.json())]);
@@ -465,6 +470,124 @@ function updateLive(dt) {
     else { s1.a.visible = s1.b.visible = false; }
   }
 }
+// ---------- LIVE: studsbollar som reagerar på musiken man väljer (analys i webbläsaren) ----------
+let actx = null, analyser = null, fbuf = null; const srcOf = new WeakMap();
+function hookAnalyser(a) {
+  try {
+    if (!actx) { actx = new (window.AudioContext || window.webkitAudioContext)(); analyser = actx.createAnalyser(); analyser.fftSize = 2048; analyser.smoothingTimeConstant = 0.5; analyser.connect(actx.destination); fbuf = new Uint8Array(analyser.frequencyBinCount); }
+    if (actx.state === 'suspended') actx.resume();
+    if (!srcOf.has(a)) { const s = actx.createMediaElementSource(a); s.connect(analyser); srcOf.set(a, s); }
+  } catch (e) { console.warn('analys', e); }
+}
+function setupPicker(tracks) {
+  const sel = $('#trk'); sel.textContent = '';
+  tracks.forEach((t, i) => sel.append(Object.assign(document.createElement('option'), {value: String(i), textContent: t.name})));
+  sel.append(Object.assign(document.createElement('option'), {value: 'file', textContent: 'Egen låt från datorn/mobilen…'}));
+  sel.hidden = false; $('#snd').hidden = false; $('#sndBtn').textContent = '♪ Slå på ljud';
+  const use = (src, name) => {
+    const was = audio && !audio.paused; if (audio) audio.pause();
+    audio = new Audio(src); audio.loop = true; audio.preload = 'auto'; audio.crossOrigin = 'anonymous'; audio.title = name || '';
+    if (was) { hookAnalyser(audio); audio.play().then(() => $('#sndBtn').textContent = '♪ Stäng av ljud').catch(() => {}); }
+    else $('#sndBtn').textContent = '♪ Slå på ljud';
+  };
+  sel.onchange = () => { if (sel.value === 'file') { $('#trkFile').value = ''; $('#trkFile').click(); } else { const t = tracks[+sel.value]; use(t.src, t.name); } };
+  $('#trkFile').onchange = e => {
+    const f = e.target.files[0]; if (!f) { sel.value = '0'; return; }
+    let o = sel.querySelector('option[data-own]'); if (!o) { o = Object.assign(document.createElement('option'), {textContent: ''}); o.dataset.own = '1'; sel.insertBefore(o, sel.lastChild); }
+    o.textContent = '♫ ' + f.name.replace(/\.\w+$/, ''); o.value = 'own'; sel.value = 'own';
+    use(URL.createObjectURL(f), f.name);
+  };
+  use(tracks[0].src, tracks[0].name);
+}
+function ballTexture() {
+  const n = 128, cv = document.createElement('canvas'); cv.width = cv.height = n; const x = cv.getContext('2d');
+  const g = x.createRadialGradient(n * .38, n * .34, n * .02, n / 2, n / 2, n * .5);
+  g.addColorStop(0, '#ffffff'); g.addColorStop(.18, '#f4f4f4'); g.addColorStop(.75, '#9a9a9a'); g.addColorStop(.97, '#5a5a5a'); g.addColorStop(1, 'rgba(70,70,70,0)');
+  x.fillStyle = g; x.beginPath(); x.arc(n / 2, n / 2, n / 2 - 1, 0, 6.2832); x.fill();
+  const t = new THREE.CanvasTexture(cv); t.encoding = THREE.sRGBEncoding; t.anisotropy = aniso; return t;
+}
+async function setupBalls(env, tok) {
+  const L = env.live, N = L.count || 1000;
+  SURF.forEach(n => { const old = meshes[n].material; if (old !== blank && old.map) { old.map.dispose(); old.dispose(); } setTiles(n, null); meshes[n].material = n === 'Floor' ? darkFloor : darkWall; });
+  const g = new THREE.Group(); live.group = g; scene.add(g);
+  const tex = ballTexture(); live.tex.push(tex);
+  const geo = new THREE.PlaneGeometry(1, 1);
+  const inst = WALL.map((w, wi) => {
+    const m = new THREE.MeshBasicMaterial({map: tex, transparent: true, alphaTest: .35, depthWrite: true, side: THREE.DoubleSide, clippingPlanes: w.clip});
+    live.mats.push(m);
+    const im = new THREE.InstancedMesh(geo, m, N); im.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    im.setColorAt(0, new THREE.Color()); im.instanceColor.setUsage(THREE.DynamicDrawUsage); im.count = 0; im.frustumCulled = false;
+    g.add(im); return im;
+  });
+  const R = rng(L.seed || 3), NB = 16, B = [];
+  for (let i = 0; i < N; i++) {
+    const r = .06 + Math.pow(R(), 2.2) * .3;
+    B.push({r, s: R() * PERIM, y: r + R() * (H - 2 * r), vy: (R() - .5) * 4, vs: (R() < .5 ? -1 : 1) * (.08 + R() * .7),
+            band: Math.floor(Math.pow(R(), .8) * NB), e: .72 + R() * .2, col: new THREE.Color().setHSL(R(), .8 + R() * .2, .5 + R() * .12),
+            z: .003 + (i / N) * .02, lv: 0});
+  }
+  const bands = Array.from({length: NB}, (_, k) => ({lo: 40 * Math.pow(12000 / 40, k / NB), hi: 40 * Math.pow(12000 / 40, (k + 1) / NB), lv: 0, avg: 0, cd: 0, hit: 0}));
+  live.balls = {B, inst, bands, idle: 0};
+}
+const _m4 = new THREE.Matrix4(), _p = new THREE.Vector3(), _sc = new THREE.Vector3(), _bc = new THREE.Color();
+function updateBalls(dt) {
+  const S = live.balls; if (!S) return;
+  dt = Math.min(dt, 1 / 30);
+  const playing = audio && !audio.paused && analyser;
+  // 1) musiken: nivå och slag per frekvensband
+  if (playing) {
+    analyser.getByteFrequencyData(fbuf);
+    const hz = actx.sampleRate / analyser.fftSize;
+    for (const b of S.bands) {
+      let s = 0, n = 0; for (let i = Math.max(1, b.lo / hz | 0); i <= Math.min(fbuf.length - 1, b.hi / hz | 0); i++) { s += fbuf[i]; n++; }
+      const v = n ? s / n / 255 : 0;
+      b.lv = v; b.avg += (v - b.avg) * Math.min(1, dt * 1.5); b.cd -= dt;
+      b.hit = (b.cd <= 0 && v > .18 && v - b.avg > .07) ? Math.min(1, (v - b.avg) * 4) : 0;
+      if (b.hit) b.cd = .14;
+    }
+  } else {
+    // utan musik: ett lugnt låtsasslag så att bollarna lever ändå
+    S.idle -= dt;
+    for (const b of S.bands) { b.hit = 0; b.lv *= .9; }
+    if (S.idle <= 0) { S.idle = .45 + Math.random() * .4; const b = S.bands[Math.random() * S.bands.length | 0]; b.hit = .5; b.lv = .6; }
+  }
+  // 2) fysik: tyngdkraft mot golvet, studs, glid runt rummet
+  const G = 9.8 * .8;
+  const cnt = [0, 0, 0, 0];
+  for (const o of S.B) {
+    const b = S.bands[o.band];
+    o.lv += (b.lv - o.lv) * Math.min(1, dt * 12);
+    if (b.hit) {
+      const near = o.y < o.r + .6 ? 1 : .35;
+      o.vy = Math.max(o.vy, 0) + (2.2 + 6.5 * b.hit) * (.6 + Math.random() * .6) * near;
+      o.vs += (Math.random() - .5) * .5 * b.hit;
+    }
+    o.vy -= G * dt; o.y += o.vy * dt;
+    if (o.y < o.r) { o.y = o.r; o.vy = -o.vy * o.e; if (Math.abs(o.vy) < .25) o.vy = 0; o.vs *= .985; }
+    if (o.y > H - o.r) { o.y = H - o.r; o.vy = -Math.abs(o.vy) * o.e; }
+    o.vs = Math.max(-1.2, Math.min(1.2, o.vs * (1 - .02 * dt)));
+    if (Math.abs(o.vs) < .05) o.vs = (o.vs < 0 ? -1 : 1) * .05;
+    o.s = ((o.s + o.vs * dt) % PERIM + PERIM) % PERIM;
+    // 3) rita: på sin vägg, och på grannväggen när bollen ligger över ett hörn
+    const rr = o.r * (1 + .3 * o.lv);
+    _bc.copy(o.col).multiplyScalar(.7 + .6 * o.lv);
+    let wi = 0; while (wi < 3 && o.s >= WALL[wi].start + WALL[wi].len) wi++;
+    const u = o.s - WALL[wi].start;
+    const put = (k, uu) => {
+      const w = WALL[k];
+      _p.copy(w.o).addScaledVector(w.right, uu).addScaledVector(w.up, o.y).addScaledVector(w.inward, o.z);
+      _sc.set(rr * 2, rr * 2, 1); _m4.compose(_p, w.q, _sc);
+      const im = S.inst[k], j = cnt[k]++; im.setMatrixAt(j, _m4); im.setColorAt(j, _bc);
+    };
+    put(wi, u);
+    if (u < rr) { const p = (wi + 3) % 4; put(p, u + WALL[p].len); }
+    else if (u > WALL[wi].len - rr) put((wi + 1) % 4, u - WALL[wi].len);
+  }
+  S.inst.forEach((im, k) => {
+    im.count = cnt[k]; im.instanceMatrix.needsUpdate = true; if (im.instanceColor) im.instanceColor.needsUpdate = true;
+    im.visible = !st.over || WALL[k].inward.dot(cam.position.clone().sub(WALL[k].o)) > 0;
+  });
+}
 function syncVideos(master) {
   clearInterval(syncVideos.t);
   // Ljudet är huvudklocka när det spelar: det hoppar aldrig, bilden följer ljudet (annars hackar ljudet).
@@ -489,7 +612,8 @@ $('#sndBtn').addEventListener('click', () => {
   if (!audio) return;
   if (audio.paused) {
     if (videos[0]) audio.currentTime = videos[0].currentTime % (audio.duration || 1e9);
-    else if (live.group) audio.currentTime = live.clock % (audio.duration || 1e9);
+    else if (live.group && live.kind !== 'balls') audio.currentTime = live.clock % (audio.duration || 1e9);
+    if (live.kind === 'balls') hookAnalyser(audio);
     audio.play().then(() => $('#sndBtn').textContent = '♪ Stäng av ljud').catch(() => {});
   } else { audio.pause(); $('#sndBtn').textContent = '♪ Slå på ljud'; }
 });

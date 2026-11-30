@@ -16,6 +16,33 @@
   "surfaces": {}
  },
  {
+  "id": "studsbollar-v01",
+  "name": "Studsbollar – 1000 st",
+  "group": "Elverket",
+  "kind": "live",
+  "note": "Ritas live · välj musik, bollarna studsar i takt",
+  "live": {
+   "kind": "balls",
+   "count": 1000,
+   "seed": 5,
+   "tracks": [
+    {
+     "name": "Blob-musiken",
+     "src": "live/blob-ljud.m4a"
+    },
+    {
+     "name": "ELIS – At Les",
+     "src": "filmer/elis-at-les-113-v02/ljud.m4a"
+    },
+    {
+     "name": "ELIS – H Studio / Junior B",
+     "src": "filmer/elis-h-studio-113-v02/ljud.m4a"
+    }
+   ]
+  },
+  "surfaces": {}
+ },
+ {
   "id": "gata3d-byggrasa-v02",
   "name": "Gata 3D – uppbyggnad & kollaps v02",
   "group": "Gata 3D",
