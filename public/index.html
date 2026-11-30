@@ -281,7 +281,9 @@ function fitCanvas(im, maxW) {
   c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); return c;
 }
 let videos = [], loadToken = 0, current = null;
-let hdOn = false; try { hdOn = localStorage.getItem('er_hd') === '1'; } catch (e) {}
+// HD på som standard på datorer (stor skärm, mus); på mobil får man välja själv
+let hdOn = matchMedia('(pointer: fine)').matches && Math.max(screen.width, screen.height) >= 1200;
+try { const v = localStorage.getItem('er_hd'); if (v !== null) hdOn = v === '1'; } catch (e) {}
 
 async function show(env) {
   const tok = ++loadToken; current = env.id; renderList();
@@ -315,7 +317,7 @@ async function show(env) {
         tex = new THREE.Texture(fitCanvas(im, Math.min(maxTex, 8192)));
       }
     } catch (e) { return null; }
-    tex.encoding = THREE.sRGBEncoding; tex.anisotropy = aniso; tex.minFilter = s.type === 'video' ? THREE.LinearFilter : THREE.LinearMipmapLinearFilter;
+    tex.encoding = THREE.sRGBEncoding; tex.anisotropy = aniso; tex.minFilter = THREE.LinearMipmapLinearFilter; tex.generateMipmaps = true;   // mipmaps även för film: skarpt nära, lugnt (inget flimmer) på avstånd
     if (n === 'Floor' && env.floorFlip) tex.flipY = false;
     tex.needsUpdate = true;
     return new THREE.MeshBasicMaterial({map: tex, side: st.over ? THREE.FrontSide : THREE.DoubleSide});
