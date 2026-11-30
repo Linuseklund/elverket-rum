@@ -558,8 +558,8 @@ function updateBalls(dt) {
     const b = S.bands[o.band];
     o.lv += (b.lv - o.lv) * Math.min(1, dt * 12);
     if (b.hit) {
-      const near = o.y < o.r + .6 ? 1 : .35;
-      o.vy = Math.max(o.vy, 0) + (2.2 + 6.5 * b.hit) * (.6 + Math.random() * .6) * near;
+      const near = o.y < o.r + .6 ? 1 : .15;
+      o.vy = Math.min(8.5, Math.max(o.vy, 0) + (2.2 + 6.5 * b.hit) * (.6 + Math.random() * .6) * near);
       o.vs += (Math.random() - .5) * .5 * b.hit;
     }
     o.vy -= G * dt; o.y += o.vy * dt;
