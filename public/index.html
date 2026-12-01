@@ -687,7 +687,8 @@ Promise.all([fetch('miljoer/manifest.json', {cache: 'no-cache'}).then(r => r.jso
   fetch('/api/hidden', {cache: 'no-store'}).then(r => r.ok ? r.json() : {hidden: []}).catch(() => ({hidden: []}))]).then(([m, hd]) => {
   builtIn = m; hidden = new Set(hd.hidden || []); renderList();
   const want = location.hash.slice(1);
-  if (!current) show(all().find(e => e.id === want) || builtIn[0]);
+  // startfält: det första i miljölistan som inte är dolt (just nu Studsbollar – Animism)
+  if (!current) show(all().find(e => e.id === want) || builtIn.filter(visible)[0] || builtIn[0]);
 }).catch(() => flash('Kunde inte läsa miljölistan'));
 addEventListener('hashchange', () => { const e = all().find(x => x.id === location.hash.slice(1)); if (e && e.id !== current) show(e); });
 

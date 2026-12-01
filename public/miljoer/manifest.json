@@ -1,5 +1,36 @@
 [
  {
+  "id": "studsbollar-animism-v01",
+  "name": "Studsbollar – Animism",
+  "group": "Elverket",
+  "kind": "film",
+  "floorFlip": true,
+  "note": "1000 bollar · Guido Schneider – Animism (3 min) · 113 px/m",
+  "audio": "filmer/studsbollar-animism-113-v02/ljud.m4a",
+  "surfaces": {
+   "LongWallA": {
+    "type": "video",
+    "src": "filmer/studsbollar-animism-113-v02/LongWallA.mp4"
+   },
+   "ShortWallD": {
+    "type": "video",
+    "src": "filmer/studsbollar-animism-113-v02/ShortWallD.mp4"
+   },
+   "LongWallB": {
+    "type": "video",
+    "src": "filmer/studsbollar-animism-113-v02/LongWallB.mp4"
+   },
+   "ShortWallC": {
+    "type": "video",
+    "src": "filmer/studsbollar-animism-113-v02/ShortWallC.mp4"
+   },
+   "Floor": {
+    "type": "image",
+    "src": "filmer/studsbollar-animism-113-v02/Floor.jpg"
+   }
+  }
+ },
+ {
   "id": "elverket-loggor-v01",
   "name": "Elverket – 30 loggor",
   "group": "Elverket",
@@ -41,37 +72,6 @@
    ]
   },
   "surfaces": {}
- },
- {
-  "id": "studsbollar-animism-v01",
-  "name": "Studsbollar – Animism",
-  "group": "Elverket",
-  "kind": "film",
-  "floorFlip": true,
-  "note": "1000 bollar · Guido Schneider – Animism (3 min) · 113 px/m",
-  "audio": "filmer/studsbollar-animism-113-v02/ljud.m4a",
-  "surfaces": {
-   "LongWallA": {
-    "type": "video",
-    "src": "filmer/studsbollar-animism-113-v02/LongWallA.mp4"
-   },
-   "ShortWallD": {
-    "type": "video",
-    "src": "filmer/studsbollar-animism-113-v02/ShortWallD.mp4"
-   },
-   "LongWallB": {
-    "type": "video",
-    "src": "filmer/studsbollar-animism-113-v02/LongWallB.mp4"
-   },
-   "ShortWallC": {
-    "type": "video",
-    "src": "filmer/studsbollar-animism-113-v02/ShortWallC.mp4"
-   },
-   "Floor": {
-    "type": "image",
-    "src": "filmer/studsbollar-animism-113-v02/Floor.jpg"
-   }
-  }
  },
  {
   "id": "gata3d-byggrasa-v02",
