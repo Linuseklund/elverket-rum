@@ -307,6 +307,7 @@ async function show(env) {
     if (tok !== loadToken) return;
     if (env.live.tracks) setupPicker(env.live.tracks);
     else if (env.audio) { audio = new Audio(env.audio); audio.loop = true; audio.preload = 'auto'; $('#snd').hidden = false; $('#sndBtn').textContent = '♪ Slå på ljud'; }
+    if (soundOn) startAudio();
     $('#hdBtn').hidden = true; $('#load').hidden = true; return;
   }
   let done = 0;
@@ -356,6 +357,7 @@ async function show(env) {
   });
   if (env.audio) { audio = new Audio(env.audio); audio.loop = true; audio.preload = 'auto'; $('#snd').hidden = false; $('#sndBtn').textContent = '♪ Slå på ljud'; }
   if (videos.length) { const t0 = videos[0]; videos.forEach(v => { v.currentTime = 0; v.play().catch(() => {}); }); syncVideos(t0); }
+  if (soundOn) startAudio();
   $('#load').hidden = true;
   const missing = SURF.filter((n, i) => !mats[i]);
   if (missing.length) { $('#load').hidden = false; $('#loadTxt').textContent = 'Saknas: ' + missing.map(n => LABEL[n]).join(', '); $('#loadBar').style.width = '100%'; setTimeout(() => { if (tok === loadToken) $('#load').hidden = true; }, 3500); }
@@ -494,7 +496,7 @@ function setupPicker(tracks) {
   const use = (src, name) => {
     const was = audio && !audio.paused; if (audio) audio.pause();
     audio = new Audio(src); audio.loop = true; audio.preload = 'auto'; audio.crossOrigin = 'anonymous'; audio.title = name || '';
-    if (was) { hookAnalyser(audio); audio.play().then(() => $('#sndBtn').textContent = '♪ Stäng av ljud').catch(() => {}); }
+    if (was || soundOn) { hookAnalyser(audio); audio.play().then(() => $('#sndBtn').textContent = '♪ Stäng av ljud').catch(armSound); }
     else $('#sndBtn').textContent = '♪ Slå på ljud';
   };
   sel.onchange = () => { if (sel.value === 'file') { $('#trkFile').value = ''; $('#trkFile').click(); } else { const t = tracks[+sel.value]; use(t.src, t.name); } };
@@ -615,14 +617,33 @@ $('#hdBtn').addEventListener('click', () => {
   hdOn = !hdOn; try { localStorage.setItem('er_hd', hdOn ? '1' : '0'); } catch (e) {}
   const e = all().find(x => x.id === current); if (e) show(e);
 });
+// Ljud på som standard. Webbläsare stoppar ljud innan man rört sidan, så då startar det vid första klick/tryck/tangent.
+// Stänger man av ljudet kommer sidan ihåg det.
+let soundOn = true;
+try { if (localStorage.getItem('er_snd') === '0') soundOn = false; } catch (e) {}
+function startAudio() {
+  if (!audio || !audio.paused) return;
+  if (videos[0]) audio.currentTime = videos[0].currentTime % (audio.duration || 1e9);
+  else if (live.group && live.kind !== 'balls') audio.currentTime = live.clock % (audio.duration || 1e9);
+  if (live.kind === 'balls') hookAnalyser(audio);
+  audio.play().then(() => $('#sndBtn').textContent = '♪ Stäng av ljud').catch(armSound);
+}
+function armSound() {
+  $('#sndBtn').textContent = '♪ Slå på ljud';
+  if (armSound.on) return; armSound.on = true;
+  const go = e => {
+    if (e.target && e.target.closest && e.target.closest('#snd')) return;   // knappen sköter sig själv
+    ['pointerdown', 'keydown', 'touchend'].forEach(t => removeEventListener(t, go, true)); armSound.on = false;
+    if (actx && actx.state === 'suspended') actx.resume();
+    if (soundOn) startAudio();
+  };
+  ['pointerdown', 'keydown', 'touchend'].forEach(t => addEventListener(t, go, true));
+}
 $('#sndBtn').addEventListener('click', () => {
   if (!audio) return;
-  if (audio.paused) {
-    if (videos[0]) audio.currentTime = videos[0].currentTime % (audio.duration || 1e9);
-    else if (live.group && live.kind !== 'balls') audio.currentTime = live.clock % (audio.duration || 1e9);
-    if (live.kind === 'balls') hookAnalyser(audio);
-    audio.play().then(() => $('#sndBtn').textContent = '♪ Stäng av ljud').catch(() => {});
-  } else { audio.pause(); $('#sndBtn').textContent = '♪ Slå på ljud'; }
+  if (audio.paused) { soundOn = true; startAudio(); }
+  else { soundOn = false; audio.pause(); $('#sndBtn').textContent = '♪ Slå på ljud'; }
+  try { localStorage.setItem('er_snd', soundOn ? '1' : '0'); } catch (e) {}
 });
 stage.addEventListener('click', () => videos.forEach(v => v.paused && v.play().catch(() => {})));
 
