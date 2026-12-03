@@ -31,6 +31,37 @@
   }
  },
  {
+  "id": "partiklar-mtrain-v01",
+  "name": "Partiklar – M Train To Brooklyn",
+  "group": "Elverket",
+  "kind": "film",
+  "floorFlip": true,
+  "note": "Gråskala · Loco Dice – M Train To Brooklyn (3 min) · 113 px/m",
+  "audio": "filmer/partiklar-mtrain-113-v02/ljud.m4a",
+  "surfaces": {
+   "LongWallA": {
+    "type": "video",
+    "src": "filmer/partiklar-mtrain-113-v02/LongWallA.mp4"
+   },
+   "ShortWallD": {
+    "type": "video",
+    "src": "filmer/partiklar-mtrain-113-v02/ShortWallD.mp4"
+   },
+   "LongWallB": {
+    "type": "video",
+    "src": "filmer/partiklar-mtrain-113-v02/LongWallB.mp4"
+   },
+   "ShortWallC": {
+    "type": "video",
+    "src": "filmer/partiklar-mtrain-113-v02/ShortWallC.mp4"
+   },
+   "Floor": {
+    "type": "video",
+    "src": "filmer/partiklar-mtrain-113-v02/Floor.mp4"
+   }
+  }
+ },
+ {
   "id": "elverket-loggor-v01",
   "name": "Elverket – 30 loggor",
   "group": "Elverket",
