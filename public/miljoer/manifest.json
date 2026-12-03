@@ -31,33 +31,33 @@
   }
  },
  {
-  "id": "equalizer-vamp-v01",
-  "name": "Equalizer – Vamp",
+  "id": "equalizer-always-v01",
+  "name": "Equalizer – Always Something Better",
   "group": "Elverket",
   "kind": "film",
   "floorFlip": true,
-  "note": "Trentemøller – Vamp · regnbåge som vandrar runt rummet · A bas, D låg-mellan, B hög-mellan, C diskant · 113 px/m",
-  "audio": "filmer/equalizer-vamp-113-v06/ljud.m4a",
+  "note": "Trentemøller – Always Something Better · regnbåge som vandrar runt rummet · A bas, D låg-mellan, B hög-mellan, C diskant · 113 px/m",
+  "audio": "filmer/equalizer-always-113-v01/ljud.m4a",
   "surfaces": {
    "LongWallA": {
     "type": "video",
-    "src": "filmer/equalizer-vamp-113-v06/LongWallA.mp4"
+    "src": "filmer/equalizer-always-113-v01/LongWallA.mp4"
    },
    "ShortWallD": {
     "type": "video",
-    "src": "filmer/equalizer-vamp-113-v06/ShortWallD.mp4"
+    "src": "filmer/equalizer-always-113-v01/ShortWallD.mp4"
    },
    "LongWallB": {
     "type": "video",
-    "src": "filmer/equalizer-vamp-113-v06/LongWallB.mp4"
+    "src": "filmer/equalizer-always-113-v01/LongWallB.mp4"
    },
    "ShortWallC": {
     "type": "video",
-    "src": "filmer/equalizer-vamp-113-v06/ShortWallC.mp4"
+    "src": "filmer/equalizer-always-113-v01/ShortWallC.mp4"
    },
    "Floor": {
     "type": "video",
-    "src": "filmer/equalizer-vamp-113-v06/Floor.mp4"
+    "src": "filmer/equalizer-always-113-v01/Floor.mp4"
    }
   }
  },
