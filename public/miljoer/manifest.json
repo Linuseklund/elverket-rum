@@ -36,28 +36,28 @@
   "group": "Elverket",
   "kind": "film",
   "floorFlip": true,
-  "note": "Trentemøller – Vamp · 32 band, spegelvänt per vägg · 113 px/m",
-  "audio": "filmer/equalizer-vamp-113-v01/ljud.m4a",
+  "note": "Trentemøller – Vamp · regnbåge: A bas, D låg-mellan, B hög-mellan, C diskant · 113 px/m",
+  "audio": "filmer/equalizer-vamp-113-v03/ljud.m4a",
   "surfaces": {
    "LongWallA": {
     "type": "video",
-    "src": "filmer/equalizer-vamp-113-v01/LongWallA.mp4"
+    "src": "filmer/equalizer-vamp-113-v03/LongWallA.mp4"
    },
    "ShortWallD": {
     "type": "video",
-    "src": "filmer/equalizer-vamp-113-v01/ShortWallD.mp4"
+    "src": "filmer/equalizer-vamp-113-v03/ShortWallD.mp4"
    },
    "LongWallB": {
     "type": "video",
-    "src": "filmer/equalizer-vamp-113-v01/LongWallB.mp4"
+    "src": "filmer/equalizer-vamp-113-v03/LongWallB.mp4"
    },
    "ShortWallC": {
     "type": "video",
-    "src": "filmer/equalizer-vamp-113-v01/ShortWallC.mp4"
+    "src": "filmer/equalizer-vamp-113-v03/ShortWallC.mp4"
    },
    "Floor": {
     "type": "video",
-    "src": "filmer/equalizer-vamp-113-v01/Floor.mp4"
+    "src": "filmer/equalizer-vamp-113-v03/Floor.mp4"
    }
   }
  },
