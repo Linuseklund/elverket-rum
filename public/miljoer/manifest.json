@@ -31,6 +31,37 @@
   }
  },
  {
+  "id": "lampor-lastresort-v01",
+  "name": "Lampor – The Very Last Resort",
+  "group": "Elverket",
+  "kind": "film",
+  "floorFlip": true,
+  "note": "Trentemøller – The Very Last Resort · varma lampor i tre djup, tänds på olika frekvenser med efterljus · 113 px/m",
+  "audio": "filmer/lampor-lastresort-113-v01/ljud.m4a",
+  "surfaces": {
+   "LongWallA": {
+    "type": "video",
+    "src": "filmer/lampor-lastresort-113-v01/LongWallA.mp4"
+   },
+   "ShortWallD": {
+    "type": "video",
+    "src": "filmer/lampor-lastresort-113-v01/ShortWallD.mp4"
+   },
+   "LongWallB": {
+    "type": "video",
+    "src": "filmer/lampor-lastresort-113-v01/LongWallB.mp4"
+   },
+   "ShortWallC": {
+    "type": "video",
+    "src": "filmer/lampor-lastresort-113-v01/ShortWallC.mp4"
+   },
+   "Floor": {
+    "type": "video",
+    "src": "filmer/lampor-lastresort-113-v01/Floor.mp4"
+   }
+  }
+ },
+ {
   "id": "equalizer-always-v01",
   "name": "Equalizer – Always Something Better",
   "group": "Elverket",
