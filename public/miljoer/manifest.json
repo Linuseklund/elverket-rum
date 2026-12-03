@@ -37,27 +37,27 @@
   "kind": "film",
   "floorFlip": true,
   "note": "Trentemøller – Vamp · regnbåge som vandrar runt rummet · A bas, D låg-mellan, B hög-mellan, C diskant · 113 px/m",
-  "audio": "filmer/equalizer-vamp-113-v04/ljud.m4a",
+  "audio": "filmer/equalizer-vamp-113-v06/ljud.m4a",
   "surfaces": {
    "LongWallA": {
     "type": "video",
-    "src": "filmer/equalizer-vamp-113-v04/LongWallA.mp4"
+    "src": "filmer/equalizer-vamp-113-v06/LongWallA.mp4"
    },
    "ShortWallD": {
     "type": "video",
-    "src": "filmer/equalizer-vamp-113-v04/ShortWallD.mp4"
+    "src": "filmer/equalizer-vamp-113-v06/ShortWallD.mp4"
    },
    "LongWallB": {
     "type": "video",
-    "src": "filmer/equalizer-vamp-113-v04/LongWallB.mp4"
+    "src": "filmer/equalizer-vamp-113-v06/LongWallB.mp4"
    },
    "ShortWallC": {
     "type": "video",
-    "src": "filmer/equalizer-vamp-113-v04/ShortWallC.mp4"
+    "src": "filmer/equalizer-vamp-113-v06/ShortWallC.mp4"
    },
    "Floor": {
     "type": "video",
-    "src": "filmer/equalizer-vamp-113-v04/Floor.mp4"
+    "src": "filmer/equalizer-vamp-113-v06/Floor.mp4"
    }
   }
  },
