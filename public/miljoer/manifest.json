@@ -31,6 +31,37 @@
   }
  },
  {
+  "id": "equalizer-vamp-v01",
+  "name": "Equalizer – Vamp",
+  "group": "Elverket",
+  "kind": "film",
+  "floorFlip": true,
+  "note": "Trentemøller – Vamp · 32 band, spegelvänt per vägg · 113 px/m",
+  "audio": "filmer/equalizer-vamp-113-v01/ljud.m4a",
+  "surfaces": {
+   "LongWallA": {
+    "type": "video",
+    "src": "filmer/equalizer-vamp-113-v01/LongWallA.mp4"
+   },
+   "ShortWallD": {
+    "type": "video",
+    "src": "filmer/equalizer-vamp-113-v01/ShortWallD.mp4"
+   },
+   "LongWallB": {
+    "type": "video",
+    "src": "filmer/equalizer-vamp-113-v01/LongWallB.mp4"
+   },
+   "ShortWallC": {
+    "type": "video",
+    "src": "filmer/equalizer-vamp-113-v01/ShortWallC.mp4"
+   },
+   "Floor": {
+    "type": "video",
+    "src": "filmer/equalizer-vamp-113-v01/Floor.mp4"
+   }
+  }
+ },
+ {
   "id": "partiklar-mtrain-v01",
   "name": "Partiklar – M Train To Brooklyn",
   "group": "Elverket",
