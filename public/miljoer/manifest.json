@@ -31,6 +31,37 @@
   }
  },
  {
+  "id": "ferro-tightlaces-v01",
+  "name": "Ferro – Tight Laces",
+  "group": "Elverket",
+  "kind": "film",
+  "floorFlip": true,
+  "note": "Loco Dice – Tight Laces · svarta ferrofluid-blobbar som glider runt rummet, spetsarna reagerar på olika frekvenser · 113 px/m",
+  "audio": "filmer/ferro-tightlaces-113-v02/ljud.m4a",
+  "surfaces": {
+   "LongWallA": {
+    "type": "video",
+    "src": "filmer/ferro-tightlaces-113-v02/LongWallA.mp4"
+   },
+   "ShortWallD": {
+    "type": "video",
+    "src": "filmer/ferro-tightlaces-113-v02/ShortWallD.mp4"
+   },
+   "LongWallB": {
+    "type": "video",
+    "src": "filmer/ferro-tightlaces-113-v02/LongWallB.mp4"
+   },
+   "ShortWallC": {
+    "type": "video",
+    "src": "filmer/ferro-tightlaces-113-v02/ShortWallC.mp4"
+   },
+   "Floor": {
+    "type": "video",
+    "src": "filmer/ferro-tightlaces-113-v02/Floor.mp4"
+   }
+  }
+ },
+ {
   "id": "psykedelia-blackouts-v01",
   "name": "Psykedelia – Blackouts Non-Stop",
   "group": "Elverket",
