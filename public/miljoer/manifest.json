@@ -36,28 +36,28 @@
   "group": "Elverket",
   "kind": "film",
   "floorFlip": true,
-  "note": "Loco Dice – Tight Laces · färg rinner ner längs väggarna i takt med musiken och flyter ut på golvet · 113 px/m",
-  "audio": "filmer/droppar-tightlaces-113-v01/ljud.m4a",
+  "note": "Loco Dice – Tight Laces · färg väller över takkanten i takt med musiken, rinner ner och flyter ut i marmorerade virvlar över hela golvet · 113 px/m",
+  "audio": "filmer/droppar-tightlaces-113-v03/ljud.m4a",
   "surfaces": {
    "LongWallA": {
     "type": "video",
-    "src": "filmer/droppar-tightlaces-113-v01/LongWallA.mp4"
+    "src": "filmer/droppar-tightlaces-113-v03/LongWallA.mp4"
    },
    "ShortWallD": {
     "type": "video",
-    "src": "filmer/droppar-tightlaces-113-v01/ShortWallD.mp4"
+    "src": "filmer/droppar-tightlaces-113-v03/ShortWallD.mp4"
    },
    "LongWallB": {
     "type": "video",
-    "src": "filmer/droppar-tightlaces-113-v01/LongWallB.mp4"
+    "src": "filmer/droppar-tightlaces-113-v03/LongWallB.mp4"
    },
    "ShortWallC": {
     "type": "video",
-    "src": "filmer/droppar-tightlaces-113-v01/ShortWallC.mp4"
+    "src": "filmer/droppar-tightlaces-113-v03/ShortWallC.mp4"
    },
    "Floor": {
     "type": "video",
-    "src": "filmer/droppar-tightlaces-113-v01/Floor.mp4"
+    "src": "filmer/droppar-tightlaces-113-v03/Floor.mp4"
    }
   }
  },
