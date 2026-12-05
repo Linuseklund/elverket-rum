@@ -37,27 +37,27 @@
   "kind": "film",
   "floorFlip": true,
   "note": "Loco Dice – Tight Laces · breda färgflöden väller över takkanten (bas röd, låg-mellan orange, hög-mellan grön, diskant blå), rinner ner och flyter ut i marmorerade virvlar över hela golvet · 113 px/m",
-  "audio": "filmer/droppar-tightlaces-113-v04/ljud.m4a",
+  "audio": "filmer/droppar-tightlaces-113-v05/ljud.m4a",
   "surfaces": {
    "LongWallA": {
     "type": "video",
-    "src": "filmer/droppar-tightlaces-113-v04/LongWallA.mp4"
+    "src": "filmer/droppar-tightlaces-113-v05/LongWallA.mp4"
    },
    "ShortWallD": {
     "type": "video",
-    "src": "filmer/droppar-tightlaces-113-v04/ShortWallD.mp4"
+    "src": "filmer/droppar-tightlaces-113-v05/ShortWallD.mp4"
    },
    "LongWallB": {
     "type": "video",
-    "src": "filmer/droppar-tightlaces-113-v04/LongWallB.mp4"
+    "src": "filmer/droppar-tightlaces-113-v05/LongWallB.mp4"
    },
    "ShortWallC": {
     "type": "video",
-    "src": "filmer/droppar-tightlaces-113-v04/ShortWallC.mp4"
+    "src": "filmer/droppar-tightlaces-113-v05/ShortWallC.mp4"
    },
    "Floor": {
     "type": "video",
-    "src": "filmer/droppar-tightlaces-113-v04/Floor.mp4"
+    "src": "filmer/droppar-tightlaces-113-v05/Floor.mp4"
    }
   }
  },
