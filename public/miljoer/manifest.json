@@ -31,6 +31,37 @@
   }
  },
  {
+  "id": "droppar-tightlaces-v01",
+  "name": "Färgdroppar – Tight Laces",
+  "group": "Elverket",
+  "kind": "film",
+  "floorFlip": true,
+  "note": "Loco Dice – Tight Laces · färg rinner ner längs väggarna i takt med musiken och flyter ut på golvet · 113 px/m",
+  "audio": "filmer/droppar-tightlaces-113-v01/ljud.m4a",
+  "surfaces": {
+   "LongWallA": {
+    "type": "video",
+    "src": "filmer/droppar-tightlaces-113-v01/LongWallA.mp4"
+   },
+   "ShortWallD": {
+    "type": "video",
+    "src": "filmer/droppar-tightlaces-113-v01/ShortWallD.mp4"
+   },
+   "LongWallB": {
+    "type": "video",
+    "src": "filmer/droppar-tightlaces-113-v01/LongWallB.mp4"
+   },
+   "ShortWallC": {
+    "type": "video",
+    "src": "filmer/droppar-tightlaces-113-v01/ShortWallC.mp4"
+   },
+   "Floor": {
+    "type": "video",
+    "src": "filmer/droppar-tightlaces-113-v01/Floor.mp4"
+   }
+  }
+ },
+ {
   "id": "ferro-tightlaces-v01",
   "name": "Ferro – Tight Laces",
   "group": "Elverket",
