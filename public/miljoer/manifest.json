@@ -67,28 +67,28 @@
   "group": "Elverket",
   "kind": "film",
   "floorFlip": true,
-  "note": "Loco Dice – Tight Laces · svarta ferrofluid-blobbar som glider runt rummet, spetsarna reagerar på olika frekvenser · 113 px/m",
-  "audio": "filmer/ferro-tightlaces-113-v02/ljud.m4a",
+  "note": "Loco Dice – Tight Laces · organiska ferrofluid-blobbar som flyter ihop och delar sig, spetsar som reser sig på ljudet · 113 px/m",
+  "audio": "filmer/ferro-tightlaces-113-v03/ljud.m4a",
   "surfaces": {
    "LongWallA": {
     "type": "video",
-    "src": "filmer/ferro-tightlaces-113-v02/LongWallA.mp4"
+    "src": "filmer/ferro-tightlaces-113-v03/LongWallA.mp4"
    },
    "ShortWallD": {
     "type": "video",
-    "src": "filmer/ferro-tightlaces-113-v02/ShortWallD.mp4"
+    "src": "filmer/ferro-tightlaces-113-v03/ShortWallD.mp4"
    },
    "LongWallB": {
     "type": "video",
-    "src": "filmer/ferro-tightlaces-113-v02/LongWallB.mp4"
+    "src": "filmer/ferro-tightlaces-113-v03/LongWallB.mp4"
    },
    "ShortWallC": {
     "type": "video",
-    "src": "filmer/ferro-tightlaces-113-v02/ShortWallC.mp4"
+    "src": "filmer/ferro-tightlaces-113-v03/ShortWallC.mp4"
    },
    "Floor": {
     "type": "video",
-    "src": "filmer/ferro-tightlaces-113-v02/Floor.mp4"
+    "src": "filmer/ferro-tightlaces-113-v03/Floor.mp4"
    }
   }
  },
