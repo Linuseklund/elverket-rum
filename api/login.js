@@ -5,6 +5,7 @@ export async function POST(request) {
   try { pw = String((await request.json()).password || ''); } catch (e) { return json({ error: 'fel format' }, 400); }
   let role = null;
   if (eq(pw, process.env.ADMIN_PASSWORD)) role = 'admin';
+  else if (eq(pw, process.env.UPLOAD_PASSWORD)) role = 'upload';
   else if (eq(pw, process.env.VIEW_PASSWORD)) role = 'view';
   if (!role) { await new Promise(r => setTimeout(r, 600)); return json({ error: 'Fel lösenord' }, 401); }
   return json({ role }, 200, { 'set-cookie': cookieHeader(await makeToken(role), 30 * 86400) });

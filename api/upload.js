@@ -8,7 +8,7 @@ export async function POST(request) {
     const result = await handleUpload({
       body, request,
       onBeforeGenerateToken: async () => {
-        if (role !== 'admin') throw new Error('kräver adminlösenord');
+        if (role !== 'admin' && role !== 'upload') throw new Error('kräver uppladdningslösenord');
         return { allowedContentTypes: ['image/jpeg', 'image/png', 'image/webp', 'video/mp4', 'video/quicktime', 'video/webm', 'audio/mp4', 'audio/x-m4a', 'audio/aac', 'audio/mpeg', 'audio/wav', 'audio/x-wav'], addRandomSuffix: true, maximumSizeInBytes: 2 * 1024 ** 3 };
       },
       onUploadCompleted: async () => {},

@@ -19,7 +19,8 @@ export async function GET(request) {
   return json({ environments: await readAll() });
 }
 export async function POST(request) {
-  if ((await readRole(request)) !== 'admin') return json({ error: 'kräver adminlösenord' }, 403);
+  const role = await readRole(request);
+  if (role !== 'admin' && role !== 'upload') return json({ error: 'kräver uppladdningslösenord' }, 403);
   let b; try { b = await request.json(); } catch (e) { return json({ error: 'fel format' }, 400); }
   const name = String(b.name || '').trim().slice(0, 80);
   if (!name) return json({ error: 'namn saknas' }, 400);

@@ -648,7 +648,7 @@ $('#sndBtn').addEventListener('click', () => {
 stage.addEventListener('click', () => videos.forEach(v => v.paused && v.play().catch(() => {})));
 
 // ---------- listan ----------
-let builtIn = [], uploaded = [], canEdit = false, pendingDel = null, hidden = new Set();
+let builtIn = [], uploaded = [], canEdit = false, canUpload = false, pendingDel = null, hidden = new Set();
 const visible = e => !hidden.has(e.id);
 function all() { return [...uploaded, ...builtIn.filter(visible)]; }
 const shut = new Set();
@@ -737,8 +737,8 @@ async function refresh() {
   } catch (e) {}
 }
 (async () => {
-  try { const r = await fetch('/api/session', {cache: 'no-store'}); const d = await r.json(); canEdit = d.role === 'admin'; } catch (e) {}
-  $('#addBtn').hidden = !canEdit; refresh();
+  try { const r = await fetch('/api/session', {cache: 'no-store'}); const d = await r.json(); canEdit = d.role === 'admin'; canUpload = canEdit || d.role === 'upload'; } catch (e) {}
+  $('#addBtn').hidden = !canUpload; refresh();
 })();
 $('#outBtn').addEventListener('click', async () => { try { await fetch('/api/login', {method: 'DELETE'}); } catch (e) {} location.href = '/login.html'; });
 
@@ -794,7 +794,7 @@ async function prepare(f) {
   } finally { URL.revokeObjectURL(url); }
 }
 $('#save').addEventListener('click', async () => {
-  const name = $('#nm').value.trim(); if (!name || !canEdit) return;
+  const name = $('#nm').value.trim(); if (!name || !canUpload) return;
   $('#save').disabled = true; $('#cancel').disabled = true;
   const surfaces = {}, folder = 'media/' + Date.now().toString(36) + '/';
   try {
